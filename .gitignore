@@ -1,0 +1,39 @@
+# Root .gitignore: applies to client/, server/ and everything else in NoteIt.
+# (client/.gitignore still adds its own rules on top of these.)
+
+# Installed packages: rebuilt with `npm install`, never committed
+node_modules/
+
+# Build output: rebuilt with `npm run build`
+dist/
+dist-ssr/
+build/
+
+# Secrets: API keys, database URLs, passwords. NEVER commit these.
+# Commit a `.env.example` with placeholder values instead, so others know what's needed.
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test coverage reports
+coverage/
+
+# Operating system and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code personal settings (per-machine, may hold local permissions)
+.claude/settings.local.json
+
+# Assignment answer keys: uncomment to keep them out of the repo
+# (e.g. if the repo will be public and should show only your own work)
+# .claude/reference/

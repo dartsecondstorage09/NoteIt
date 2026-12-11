@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "client", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "nail-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["../nail-studio/serve.js"],
+      "port": 5500
+    },
+    {
+      "name": "nail-react-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../nail-studio-react/server", "run", "dev"],
+      "port": 3010
+    },
+    {
+      "name": "nail-react",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../nail-studio-react/client", "run", "dev"],
+      "port": 5510
+    }
+  ]
+}

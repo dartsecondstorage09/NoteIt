@@ -1,0 +1,52 @@
+{
+    "RECEIPT_FILTERS":{
+        "all":"All",
+        "cash":"Cash",
+        "card":"Card",
+        "unconfirmed":"Unconfirmed"
+    },
+    "MONTH_NAMES": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+    ],
+    "Receipt":{
+        "category":{
+            "food":"food",
+            "transport":"transport",
+            "entertainment":"entertainment",
+            "utilities":"utilities",
+            "health":"health",
+            "education":"education",
+            "shopping":"shopping",
+            "travel":"travel",
+            "other":"other"
+        },
+        "paymentMethod":{
+            "card":"card",
+            "cash":"cash",
+            "check":"check"
+        },
+        "confirmed":"confirmed",
+        "search-container":{
+            "aria-label":"Search receipts",
+            "aria-haspopup":"dialog",
+            "alt":"search icon"
+        },
+        "search-chip-label":{
+            "aria-label":"Edit search: ${searchText.trim()}"
+        },
+        "search-chip-clear":{
+            "aria-label":"Clear search"
+        }
+    }
+}

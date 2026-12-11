@@ -1,0 +1,477 @@
+/*Global variables used in other css properties */
+:root {
+  --header-bg: linear-gradient(160deg, #121620 0%, #1f2436 100%);
+  --sheet-bg: #f4f5f9;
+  --card-bg: #ffffff;
+  --text: #15171c;
+  --text-muted: #6b7080;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: rgba(255, 255, 255, 0.7);
+  --line: #e3e5ec;
+  --dark: #2f2f2f;
+  --radius-sheet: 1.75rem;
+  --radius-card: 1.25rem;
+  --pad: 1.25rem;              /* side padding on phones */
+  --nav-clearance: 8rem;       /* room under the list so the floating nav never covers the last card */
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+/* Width/height include padding + border, so width: 100% never overflows */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;                   /* browsers add 8px by default */
+  background: #121620;         /* matches the header so overscroll isn't white */
+}
+
+
+.receipt-list {
+  min-height: 100dvh;          /* fill the phone screen, even with the URL bar */
+  display: flex;
+  flex-direction: column;
+  background: var(--header-bg);
+  color: var(--text-on-dark);
+  padding-top: 1.5rem;
+}
+
+.year-title {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0 var(--pad);
+}
+.year-spent-label {
+  padding: 1.75rem var(--pad) 0.25rem;
+  font-size: 0.95rem;
+  color: var(--text-on-dark-muted);
+}
+.year-spent {
+  padding: 0 var(--pad) 2rem;
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;  /* every digit the same width */
+}
+.year-spent__cents {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* The light panel that slides up over the dark header */
+.receipt-list-container {
+  flex: 1;                     /* stretch to the bottom of the screen */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--sheet-bg);
+  color: var(--text);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  padding: 0.75rem 1rem var(--nav-clearance);  /* bottom: scroll the last card clear of the nav */
+}
+/* The small grab bar at the top of the sheet (decoration only) */
+.receipt-list-container::before {
+  content: '';
+  align-self: center;
+  width: 2.5rem;
+  height: 0.3rem;
+  border-radius: 9999px;
+  background: #d3d6de;
+}
+
+/*search button and filters */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;              /* 44px: comfortable touch target */
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: var(--card-bg);
+  box-shadow: 0 1px 3px rgba(20, 23, 28, 0.08);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.search-button:hover {
+  background: #e4e4e4;
+}
+.search-button img {
+  width: 1.25rem;              /* the source images are 1024px */
+  height: 1.25rem;
+  object-fit: contain;
+  display: block;
+}
+
+/* Phones: one row you swipe sideways instead of wrapping onto 2 lines */
+.pill-container {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;       /* hide the scrollbar (Firefox) */
+  margin: 0 -1rem;             /* let the row run to the screen edges... */
+  padding: 0 1rem;             /* ...while the first pill still lines up */
+}
+.pill-container::-webkit-scrollbar {
+  display: none;               /* hide the scrollbar (Chrome/Safari) */
+}
+.pill {
+  flex-shrink: 0;              /* keep each pill its full width while scrolling */
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.5em 1.1em;
+  min-height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.pill--active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+
+/* "Searching: pharm ×" chip shown while a search is active */
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;                /* lets long search text truncate instead of overflowing */
+  max-width: 100%;
+  border-radius: 9999px;
+  background: var(--dark);
+  color: #fff;
+}
+.search-chip__label,
+.search-chip__clear {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-height: 2.25rem;
+}
+.search-chip__label {
+  min-width: 0;
+  padding: 0 0.25rem 0 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-chip__clear {
+  flex-shrink: 0;
+  width: 2.25rem;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* =========================================================
+   4. Months and receipt cards
+   ========================================================= */
+.date-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;                /* space between months */
+}
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;                /* space between cards */
+}
+.month__title {
+  display: flex;
+  justify-content: space-between;   /* month name left, total right */
+  align-items: baseline;
+  padding: 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.month__total {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One card: [icon] [name + details] [amount + payment] */
+.receipt-list-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;  /* icon and amount hug, middle takes the rest */
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 3px rgba(20, 23, 28, 0.06), 0 6px 16px rgba(20, 23, 28, 0.04);
+}
+
+.receipt-list-item__icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;         /* centre the icon both ways */
+  font-size: 1.25rem;
+  background: #eef0f5;
+}
+/* Circle colour per category, picked by the data-category attribute */
+.receipt-list-item__icon[data-category='home']      { background: #fdebd3; }
+.receipt-list-item__icon[data-category='medical']   { background: #fde2e4; }
+.receipt-list-item__icon[data-category='work']      { background: #e0e7ff; }
+.receipt-list-item__icon[data-category='groceries'] { background: #dcf5e7; }
+.receipt-list-item__icon[data-category='charity']   { background: #fce7f3; }
+.receipt-list-item__icon[data-category='other']     { background: #eef0f5; }
+
+.receipt-list-item__main {
+  min-width: 0;                /* without this, long names push the amount off-screen */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;     /* badge hugs its text instead of stretching */
+  gap: 0.2rem;
+}
+.receipt-list-item__merchant {
+  max-width: 100%;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;         /* one line... */
+  overflow: hidden;            /* ...cut off... */
+  text-overflow: ellipsis;     /* ...with "…" */
+}
+.receipt-list-item__meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.receipt-list-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;       /* right-align amount and badge */
+  gap: 0.35rem;
+}
+.receipt-list-item__amount {
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small rounded labels: payment method, "Unconfirmed" */
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 0.15em 0.7em;
+  border-radius: 9999px;
+  background: #eceef3;
+  color: var(--text-muted);
+}
+.badge--warning {
+  margin-top: 0.25rem;
+  background: #fdf0c8;
+  color: #8a5a00;
+}
+
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   5. Search pop-up (<dialog> opened with showModal)
+   ========================================================= */
+.search-dialog {
+  width: min(32rem, calc(100% - 2rem));  /* 16px gutter each side on phones */
+  margin: 4rem auto auto;                /* sits near the top, where the keyboard won't cover it */
+  padding: 0;                            /* padding lives on __body so backdrop taps are detected */
+  border: none;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.search-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+.search-dialog__body {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.search-dialog .input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;             /* 16px+ stops iOS from zooming in on focus */
+  padding: 0.6em 0.9em;
+  border: 1px solid var(--dark);
+  border-radius: 9999px;
+}
+.search-dialog__done {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--dark);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Visually hidden but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   7. Bottom nav: Export | + (camera) | Manual
+   ========================================================= */
+/* The dark pill that floats at the bottom centre */
+.bottom-nav {
+  position: fixed;                               /* stays put while the page scrolls */
+  left: 50%;                                     /* left edge at the middle of the screen... */
+  transform: translateX(-50%);                   /* ...then back by half its own width = centred */
+  bottom: calc(1rem + env(safe-area-inset-bottom));  /* clear of the iPhone home bar */
+  z-index: 10;                                   /* above the receipt cards */
+  display: flex;
+  align-items: flex-end;                         /* line up bottoms, so the + circle can stick up */
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #1b1f2c;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(18, 22, 32, 0.35);
+}
+
+/* Each button: icon on top, label underneath */
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 4.5rem;
+  padding: 0.4rem 0.5rem;
+  border: none;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: var(--text-on-dark-muted);              /* icons use currentColor, so they match */
+  font: inherit;                                 /* buttons don't use the page font by default */
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.bottom-nav__item svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+/* :focus-visible = keyboard focus only, so a mouse click leaves no highlight */
+.bottom-nav__item:hover,
+.bottom-nav__item:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* The raised white + circle (the button itself lives in receiptScanner.tsx) */
+.bottom-nav__item--create:hover,
+.bottom-nav__item--create:focus-visible {
+  background: transparent;                       /* the circle reacts instead */
+}
+.bottom-nav__create-circle {
+  display: grid;
+  place-items: center;                           /* centre the + both ways */
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-top: -1.75rem;                          /* half its height: sticks up out of the bar */
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text);
+  box-shadow:
+    0 0 0 4px #1b1f2c,                           /* ring in the bar's colour: looks cut out */
+    0 6px 16px rgba(0, 0, 0, 0.3);               /* soft shadow */
+  transition: transform 0.15s;                   /* ease the hover grow */
+}
+.bottom-nav__item--create:hover .bottom-nav__create-circle {
+  transform: scale(1.05);
+}
+.bottom-nav__create-circle svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* =========================================================
+   6. Tablets and computers (768px and wider)
+      Everything above is the phone layout. These rules only
+      change what needs to be different on a bigger screen.
+   ========================================================= */
+@media (min-width: 768px) {
+  .receipt-list {
+    padding-top: 3rem;
+  }
+  /* Keep everything in one centred column instead of edge to edge */
+  .receipt-list > div {          /* div only: the nav and dialogs keep their own sizes */
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+  .year-title {
+    text-align: left;
+    font-size: 1.5rem;
+    padding: 0 2rem;
+  }
+  .year-spent-label {
+    padding: 1.5rem 2rem 0.25rem;
+  }
+  .year-spent {
+    padding: 0 2rem 2.5rem;
+    font-size: 4.5rem;
+  }
+  .year-spent__cents {
+    font-size: 2rem;
+  }
+
+  /* The sheet becomes a floating panel with all four corners rounded */
+  .receipt-list-container {
+    flex: none;
+    border-radius: var(--radius-sheet);
+    padding: 2rem;
+    margin-bottom: var(--nav-clearance);   /* the panel ends above the floating nav */
+    gap: 1.25rem;
+  }
+  .receipt-list-container::before {
+    display: none;             /* the grab bar only makes sense on phones */
+  }
+
+  /* Plenty of room: let the pills wrap instead of scrolling */
+  .pill-container {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Cards side by side: as many 20rem-wide columns as fit */
+  .month {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1rem;
+  }
+  .month__title {
+    grid-column: 1 / -1;       /* the heading spans every column */
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,52 @@
+{
+    "RECEIPT_FILTERS":{
+        "all":"Todos",
+        "cash":"Efectivo",
+        "card":"Tarjeta",
+        "unconfirmed":"No confirmado"
+    },
+    "MONTH_NAMES": [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre"
+    ],
+    "Receipt":{
+        "category":{
+            "food":"comida",
+            "transport":"transporte",
+            "entertainment":"entretenimiento",
+            "utilities":"servicios públicos",
+            "health":"salud",
+            "education":"educación",
+            "shopping":"compras",
+            "travel":"viaje",
+            "other":"otro"
+        },
+        "paymentMethod":{
+            "card":"tarjeta",
+            "cash":"efectivo",
+            "check":"cheque"
+        },
+        "confirmed":"confirmado",
+        "search-container":{
+            "aria-label":"Buscar recibos",
+            "aria-haspopup":"diálogo",
+            "alt":"icono de búsqueda"
+        },
+        "search-chip-label":{
+            "aria-label":"Editar búsqueda: ${searchText.trim()}"
+        },
+        "search-chip-clear":{
+            "aria-label":"Borrar búsqueda"
+        }
+    }
+}
