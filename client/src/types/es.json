@@ -21,13 +21,13 @@
     ],
     "Receipt":{
         "category":{
-            "food":"comida",
-            "transport":"transporte",
-            "entertainment":"entretenimiento",
-            "utilities":"servicios públicos",
-            "health":"salud",
-            "education":"educación",
+            "groceries":"supermercado",
+            "dining":"restaurantes",
+            "transportation":"transporte",
             "shopping":"compras",
+            "health":"salud",
+            "bills":"facturas",
+            "entertainment":"entretenimiento",
             "travel":"viaje",
             "other":"otro"
         },

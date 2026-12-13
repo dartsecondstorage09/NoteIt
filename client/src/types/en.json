@@ -21,13 +21,13 @@
     ],
     "Receipt":{
         "category":{
-            "food":"food",
-            "transport":"transport",
-            "entertainment":"entertainment",
-            "utilities":"utilities",
-            "health":"health",
-            "education":"education",
+            "groceries":"groceries",
+            "dining":"dining",
+            "transportation":"transportation",
             "shopping":"shopping",
+            "health":"health",
+            "bills":"bills",
+            "entertainment":"entertainment",
             "travel":"travel",
             "other":"other"
         },

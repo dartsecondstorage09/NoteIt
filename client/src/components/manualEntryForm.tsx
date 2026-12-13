@@ -20,7 +20,7 @@ export const newEntry = ():manualEntry =>({
     category:'other',
     amount:'',
     paymentMethod:'card',
-    confirmed:true
+    confirmed:false
 });
 export type ManualEntryFormProps = {
     open:boolean;

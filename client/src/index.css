@@ -226,12 +226,15 @@ body {
   background: #eef0f5;
 }
 /* Circle colour per category, picked by the data-category attribute */
-.receipt-list-item__icon[data-category='home']      { background: #fdebd3; }
-.receipt-list-item__icon[data-category='medical']   { background: #fde2e4; }
-.receipt-list-item__icon[data-category='work']      { background: #e0e7ff; }
-.receipt-list-item__icon[data-category='groceries'] { background: #dcf5e7; }
-.receipt-list-item__icon[data-category='charity']   { background: #fce7f3; }
-.receipt-list-item__icon[data-category='other']     { background: #eef0f5; }
+.receipt-list-item__icon[data-category='groceries']      { background: #dcf5e7; }
+.receipt-list-item__icon[data-category='dining']         { background: #fdebd3; }
+.receipt-list-item__icon[data-category='transportation'] { background: #e0e7ff; }
+.receipt-list-item__icon[data-category='shopping']       { background: #fce7f3; }
+.receipt-list-item__icon[data-category='health']         { background: #fde2e4; }
+.receipt-list-item__icon[data-category='bills']          { background: #fef6cf; }
+.receipt-list-item__icon[data-category='entertainment']  { background: #ede4fd; }
+.receipt-list-item__icon[data-category='travel']         { background: #d9f1fb; }
+.receipt-list-item__icon[data-category='other']          { background: #eef0f5; }
 
 .receipt-list-item__main {
   min-width: 0;                /* without this, long names push the amount off-screen */

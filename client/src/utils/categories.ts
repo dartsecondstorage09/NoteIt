@@ -1,19 +1,25 @@
 import type { Receipt } from '../types/receipt';
 // What each stored category key is called on screen
 export const CATEGORY_LABELS: Record<Receipt['category'],string> ={
-    home: 'Home repair',
-    medical: 'Medical',
-    work: 'Work supplies',
     groceries: 'Groceries',
-    charity: 'Charity',
-    other:'Other',
+    dining: 'Dining',
+    transportation: 'Transportation',
+    shopping: 'Shopping',
+    health: 'Health',
+    bills: 'Bills',
+    entertainment: 'Entertainment',
+    travel: 'Travel',
+    other: 'Other',
 }
 // Icon shown in each receipt's coloured circle
 export const CATEGORY_ICONS: Record<Receipt['category'],string> ={
-    home: '🔨',
-    medical: '💊',
-    work: '💼',
     groceries: '🛒',
-    charity: '💝',
+    dining: '🍽️',
+    transportation: '🚗',
+    shopping: '🛍️',
+    health: '💊',
+    bills: '💡',
+    entertainment: '🎬',
+    travel: '✈️',
     other: '🧾',
 }
