@@ -1,4 +1,4 @@
-export const CATEGORIES = ['groceries', 'dining', 'transportation', 'shopping', 'health', 'bills', 'entertainment', 'travel', 'other'];
+export const CATEGORIES = ['groceries', 'dining', 'transportation', 'shopping', 'health', 'bills', 'entertainment', 'travel', 'work', 'charity', 'other'];
 export const PAYMENT_METHODS = ['card', 'cash', 'check'];
 const MAX_MERCHANT_LENGTH = 100;
 const MAX_TOTAL_CENTS = 10_000_000; // $100,000: anything bigger is almost certainly a typo

@@ -234,6 +234,8 @@ body {
 .receipt-list-item__icon[data-category='bills']          { background: #fef6cf; }
 .receipt-list-item__icon[data-category='entertainment']  { background: #ede4fd; }
 .receipt-list-item__icon[data-category='travel']         { background: #d9f1fb; }
+.receipt-list-item__icon[data-category='work']           { background: #e4e9f2; }
+.receipt-list-item__icon[data-category='charity']        { background: #ffe3ec; }
 .receipt-list-item__icon[data-category='other']          { background: #eef0f5; }
 
 .receipt-list-item__main {
