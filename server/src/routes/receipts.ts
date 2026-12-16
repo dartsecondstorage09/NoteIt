@@ -2,7 +2,7 @@ import express from 'express';
 import { pool } from '../db/index.ts';
 const router = express.Router();
 
-const CATEGORIES = ['groceries','dining','transportation','shopping','health','bills','entertainment','travel','other'];
+const CATEGORIES = ['groceries','dining','transportation','shopping','health','bills','entertainment','travel','work','charity','other'];
 const PAYMENT_METHODS = ['cash','card','check'];
 
 function validateReceipt(body:{merchant:string,totalCents:number,purchaseDate:string,category:string,paymentMethod:string}){
@@ -22,7 +22,7 @@ router.post('/', async(req:express.Request,res:express.Response) =>{
 
     const receipt ={
         merchant: req.body.merchant.trim(),
-        purchaseDate : new Date(req.body.purchaseDate),
+        purchaseDate : req.body.purchaseDate,
         category: req.body.category,
         totalCents: req.body.totalCents,
         paymentMethod: req.body.paymentMethod,
@@ -30,7 +30,7 @@ router.post('/', async(req:express.Request,res:express.Response) =>{
         createdBy: new Date()
     };
     try{
-        const saved = await pool.query('INSERT INTO receipts(merchant, purchaseDate,category,totalCents,paymentMethod,confirmed) VALUES ($1,$2,$3,$4,$5,$6) RETURNING *', [receipt.merchant, receipt.purchaseDate, receipt.category, receipt.totalCents, receipt.paymentMethod, receipt.confirmed]);
+        const saved = await pool.query('INSERT INTO receipts(merchant, purchase_date,category,total_cents,payment_method,confirmed) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id, merchant, purchase_date as "purchaseDate", category, total_cents as "totalCents", payment_method as "paymentMethod", confirmed', [receipt.merchant, receipt.purchaseDate, receipt.category, receipt.totalCents, receipt.paymentMethod, receipt.confirmed]);
         return res.status(201).json(saved.rows[0]);
     }catch(err){
         console.error(err);
@@ -38,7 +38,13 @@ router.post('/', async(req:express.Request,res:express.Response) =>{
     }
 });
 router.patch('/:id/confirm', async (req:express.Request,res:express.Response) =>{
-    const updated = await pool.query('UPDATE receipts SET confirmed=true WHERE id=$1 RETURNING *', [req.params.id]);
-    res.json(updated.rows[0]);
+    const updated = await pool.query('UPDATE receipts SET confirmed=true WHERE id=$1 RETURNING id, merchant, purchase_date as "purchaseDate", category, total_cents as "totalCents", payment_method as "paymentMethod", confirmed', [req.params.id]);
+    
+    try{
+        res.json(updated.rows[0]);
+    }catch(err){
+        console.error(err);
+        return res.status(400).json({error:'could not confirm receipt'});
+    }
 });
 export default router;
