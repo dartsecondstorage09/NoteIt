@@ -1,5 +1,6 @@
 import {env} from './config/env.ts';
 import express from 'express';
+import {apiLimiter} from './middleware/rateLimit.ts';
 import type {Request, Response} from 'express';
 import receiptsRouter from './routes/receipts.ts';
 import authRoute from './routes/auth.ts';
@@ -18,6 +19,7 @@ app.get('/api/health', async (req:Request,res:Response) =>{
         res.status(503).json({status:'database unavailable'});
     }   
 });
+app.use('/api', apiLimiter);
 app.use('/api/auth', authRoute);
 app.use('/api/receipts', receiptsRouter);
 app.use('/api', (req:Request,res:Response) => res.status(404).json({error:'Not found'}));
