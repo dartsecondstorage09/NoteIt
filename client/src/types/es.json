@@ -29,6 +29,8 @@
             "bills":"facturas",
             "entertainment":"entretenimiento",
             "travel":"viaje",
+            "work":"trabajo",
+            "charity":"caridad",
             "other":"otro"
         },
         "paymentMethod":{

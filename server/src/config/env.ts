@@ -10,5 +10,5 @@ function required(name:string):string{
 export const env = {
     databaseUrl: required('DATABASE_URL'),
     jwtSecret: required('JWT_SECRET'),
-    port: Number(process.env.PORT ?? 3000), //optional, defaults to 3000
+    port: Number(process.env.PORT ?? 3001), //optional, defaults to 3001
 };

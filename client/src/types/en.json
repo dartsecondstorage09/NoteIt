@@ -29,6 +29,8 @@
             "bills":"bills",
             "entertainment":"entertainment",
             "travel":"travel",
+            "work":"work",
+            "charity":"charity",
             "other":"other"
         },
         "paymentMethod":{

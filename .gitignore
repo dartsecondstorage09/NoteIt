@@ -31,9 +31,5 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 
-# Claude Code personal settings (per-machine, may hold local permissions)
-.claude/settings.local.json
-
-# Assignment answer keys: uncomment to keep them out of the repo
-# (e.g. if the repo will be public and should show only your own work)
-# .claude/reference/
+# Claude Code files: local settings, launch configs and assignment answer keys
+.claude/

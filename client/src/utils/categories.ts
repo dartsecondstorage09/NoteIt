@@ -9,6 +9,8 @@ export const CATEGORY_LABELS: Record<Receipt['category'],string> ={
     bills: 'Bills',
     entertainment: 'Entertainment',
     travel: 'Travel',
+    work: 'Work',
+    charity: 'Charity',
     other: 'Other',
 }
 // Icon shown in each receipt's coloured circle
@@ -21,5 +23,7 @@ export const CATEGORY_ICONS: Record<Receipt['category'],string> ={
     bills: '💡',
     entertainment: '🎬',
     travel: '✈️',
+    work: '💼',
+    charity: '💝',
     other: '🧾',
 }
