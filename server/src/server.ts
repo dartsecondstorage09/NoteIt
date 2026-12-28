@@ -6,6 +6,7 @@ import receiptsRouter from './routes/receipts.ts';
 import authRoute from './routes/auth.ts';
 import {query} from './db/index.ts';
 import { errorHandler } from './middleware/errorHandler.ts';
+import { requireAuth } from './middleware/auth.ts';
 
 const app = express();
 app.disable('x-powered-by'); //security
@@ -21,7 +22,7 @@ app.get('/api/health', async (req:Request,res:Response) =>{
 });
 app.use('/api', apiLimiter);
 app.use('/api/auth', authRoute);
-app.use('/api/receipts', receiptsRouter);
+app.use('/api/receipts',requireAuth, receiptsRouter);
 app.use('/api', (req:Request,res:Response) => res.status(404).json({error:'Not found'}));
 app.use(errorHandler);
 app.listen(env.port, () => console.log(`Listening on ${env.port}`))

@@ -3,13 +3,13 @@ const PAYMENT_METHODS = ['cash','card','check'];
 const MAX_CENTS = 10_000_000;
 
 //must look like YYYY-MM-DD and be a real day (February 30 turns into March 2, so it wont match)
-function isRealDate(value:unknown):boolean{
+export function isRealDate(value:unknown):boolean{
     if(typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const date = new Date(value + 'T00:00:00Z');
     return !Number.isNaN(date.getTime()) && date.toISOString().slice(0,10) === value;
 }
 
-function validateReceipt(body:{merchant:string,totalCents:number,purchaseDate:string,category:string,paymentMethod:string,confirmed?:boolean}){
+export function validateReceipt(body:{merchant:string,totalCents:number,purchaseDate:string,category:string,paymentMethod:string,confirmed?:boolean}){
     if(!body || typeof body !== 'object') return ['Send the receipt as JSON.'];
     
     const errors: string[] = [];
@@ -23,4 +23,4 @@ function validateReceipt(body:{merchant:string,totalCents:number,purchaseDate:st
     if(confirmed !==undefined && typeof confirmed !== 'boolean') errors.push('Confirmed must be true or false');
     return errors;
 }
-export default validateReceipt;
+export {CATEGORIES,PAYMENT_METHODS};
