@@ -39,7 +39,7 @@ function createToken(userId:number):string{
     return jwt.sign(
         {userId},
         env.jwtSecret,
-        {expiresIn:'1h'}
+        {expiresIn:'15m'}
     );
 }
 export default router;

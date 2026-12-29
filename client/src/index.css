@@ -35,7 +35,21 @@ body {
   background: var(--header-bg);
   color: var(--text-on-dark);
   padding-top: 1.5rem;
+  position:relative;
 }
+.logout-button {
+  position: absolute;
+  top: 0.9rem;
+  right: var(--pad);
+  min-height: 2.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-on-dark-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.logout-button:hover { color: var(--text-on-dark); }
 
 .year-title {
   text-align: center;
@@ -478,5 +492,114 @@ body {
   .month__title {
     grid-column: 1 / -1;       /* the heading spans every column */
     font-size: 1rem;
+  }
+}
+
+/* Auth form: phones show only the form; wider screens add the photo and the card */
+.auth-page {
+  --auth-cream: #fdf0e6;
+  --auth-blue: #122b76;       /* dark enough for white text to be readable */
+  --auth-brown: #3d2b1f;
+  display: grid;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background: var(--auth-cream);
+  color: var(--auth-brown);
+}
+.auth-form {
+  display: grid;
+  gap: 1.25rem;
+  width: min(24rem, calc(100% - 3rem));
+  margin: auto;
+}
+.auth-form h1 { margin: 0 0 1rem; font-size: 1.75rem; font-weight: 500; text-align: center; }
+.auth-form p { margin: 0; }
+.auth-form label { font-size: 0.9rem; }
+.auth-form .form-input { padding-left: 3rem; border-color: #eadccf; background: #fff; }
+.auth-form .button { margin-top: 0.75rem; border-radius: 0.75rem; background: var(--auth-blue); }
+.auth-form .link-button { color: var(--auth-green); font-weight: 600; }
+.auth-form__switch { text-align: center; font-size: 0.9rem; }
+
+/* Fields and buttons, shared by the login and "Add a receipt" forms */
+.form-field { display: grid; gap: 0.35rem; }
+.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.form-error { margin: 0; color: #b42318; }
+.button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: 9999px;
+  font: inherit;
+  cursor: pointer;
+}
+.button--primary { background: var(--dark); color: #fff; }
+.button--ghost { background: transparent; color: var(--text); }
+.button:disabled { opacity: 0.6; cursor: default; }
+
+/* An input with an icon on the left, and the eye button on the right for passwords */
+.input-icon { position: relative; }
+.input-icon > svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 1.25rem;
+  transform: translateY(-50%);
+  pointer-events: none;        /* taps on the icon reach the input */
+}
+.password-field { position: relative; }
+.password-field .form-input { padding-right: 3rem; }
+.password-field__toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 3rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.password-field__toggle[aria-pressed='true'] { color: var(--text); }
+.password-field__toggle svg { width: 1.25rem; vertical-align: middle; }
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font: inherit;
+  cursor: pointer;
+}
+.auth-photo { display: none; }
+@media (min-width: 768px) {
+  .auth-page {
+    grid-template-columns: 1fr minmax(20rem, 27rem);
+    gap: 2rem;
+    padding: 3rem;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.45), transparent 60%), url('./assets/login.webp') center / cover;
+  }
+  .auth-photo { --title-size: clamp(2rem, 4.5vw, 3.5rem); display: block; color: #fff; }
+  .auth-photo p { margin: 0; }
+  .auth-photo .auth-photo__brand { margin-bottom: 5rem; font-size: 1.5rem; font-weight: 200; }
+  .auth-photo .auth-photo__tagline {
+    margin-left: calc(var(--title-size) * 0.64);  /* the width of the "T", so it lines up under the "a" */
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  .auth-photo .auth-photo__title { max-width: 12em; margin-bottom: 1rem; font-size: var(--title-size); font-weight: 800; line-height: 1.1; }
+  .auth-form {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3.5rem 2.5rem;
+    border-radius: 1.5rem;
+    background: var(--auth-cream);
   }
 }

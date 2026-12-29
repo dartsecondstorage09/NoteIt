@@ -15,7 +15,6 @@ export function validateLogin(body:{email:string,password:string}): string[]{
     const errors:string[] = [];
     const {email,password} = body;
     if(typeof email !== 'string' || !email.trim()) errors.push('Email is required');
-    //lost must not reveal or enforce signup's rules.
     if(typeof password !== 'string' || !password.trim()) errors.push('Password is required');
     else if(Buffer.byteLength(password) > 72) errors.push('Password is too long');
     return errors;

@@ -12,6 +12,8 @@ import BottomNav from './BottomNav';
 import ManualEntryForm, { type NewReceipt } from './manualEntryForm';
 import { downloadCsv, receiptsToCsv } from '../utils/exportCsv';
 import type { Receipt } from '../types/receipt';
+import {logout} from '../utils/api';
+
 function ReceiptList() {
     // Starts as a copy of the sample data; new manual entries are added here.
     // Lives in memory only, so a page refresh goes back to the samples.
@@ -49,6 +51,7 @@ function ReceiptList() {
 
     return(
         <div className="receipt-list">
+            <button type='button' className='logout-button' onClick={logout}>Log out</button>
             {/* shows the total spent for the year and the year itself */}
             <div className='year-title'>{selectedTime.year}</div>
             <div className='year-spent-label'>Total spent</div>
