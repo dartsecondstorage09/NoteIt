@@ -25,16 +25,17 @@ export const newEntry = ():manualEntry =>({
 export type ManualEntryFormProps = {
     open:boolean;
     onClose:() => void;
-    onSubmit:(newReceipt:NewReceipt) => void;
+    onSubmit:(newReceipt:NewReceipt) => Promise<void>;
 }
 export default function ManualEntryForm({open, onClose, onSubmit}:ManualEntryFormProps){
     const [entry,setEntry] = useState<manualEntry>(newEntry);
     const [error,setError] = useState<string | null>(null);
+    const [isSaving,setIsSaving] =useState(false);
     const handleSetEntry = (field:keyof manualEntry, value: string | boolean) =>{
         setEntry((prev) => ({...prev, [field]: value}));
         setError(null);
     }
-    const handleSubmit = (e:React.FormEvent<HTMLFormElement>) =>{
+    const handleSubmit = async(e:React.FormEvent<HTMLFormElement>) =>{
         e.preventDefault();
         setError(null);
         const totalCents = parseDollarsToCents(entry.amount);
@@ -53,8 +54,15 @@ export default function ManualEntryForm({open, onClose, onSubmit}:ManualEntryFor
             paymentMethod:entry.paymentMethod,
             confirmed:entry.confirmed
         }
-        onSubmit(newReceipt);
-        onClose();
+        setIsSaving(true);
+        try{
+            await onSubmit(newReceipt);
+            onClose();
+        }catch(err){
+            setError(err instanceof Error ? err.message : 'Could not save the receipt.');
+        }finally{
+            setIsSaving(false);
+        }
     }
     const ref = useRef<HTMLDialogElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -117,7 +125,7 @@ export default function ManualEntryForm({open, onClose, onSubmit}:ManualEntryFor
                 {error && <p className='form-error' role='alert' >{error}</p>}
                 <div className='app-dialog__actions'>
                     <button className='button button--ghost' type='button' onClick={onClose}>Cancel</button>
-                    <button className='button button--primary' type='submit'>Add receipt</button>
+                    <button className='button button--primary' type='submit' disabled={isSaving}>Add receipt</button>
                 </div>
             </form>
         </dialog>
